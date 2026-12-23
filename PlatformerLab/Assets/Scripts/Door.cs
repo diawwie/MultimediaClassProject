@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class Door : MonoBehaviour
 {
-    [SerializeField] private string sceneToLoad = "World1";
+    [SerializeField] private string sceneToLoad = "World2";
 
     void OnTriggerEnter2D(Collider2D other)
     {
