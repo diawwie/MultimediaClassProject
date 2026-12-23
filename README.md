@@ -43,6 +43,20 @@ Open the `PlatformerLab` folder as a Unity project. The build scene list is:
   Sprites: `Assets/Sprites/FoodExpansion`, tile assets: `Assets/Tiles/FoodExpansion`.
 - **Background music:** `Assets/Audio/Music/jingles_PIZZI07.ogg` on the `Music` object,
   `AudioSource.loop = true`, `playOnAwake = true`.
+- **Background (same template as World1):** `Background` → `Parallax` with the three tiled strips
+  `Fill`, `Skyline`, `FillDown`. `Fill` is the solid sky strip: it is stretched over the whole sky
+  and sorted behind the others, so the sky is one clean soft pink from the top of the screen down to
+  the horizon (no seam with the camera). `Skyline` draws the lighter pink cloud band and tree
+  silhouettes on top, `FillDown` is the darker rose band that is only seen in the pits.
+- **Decor:** every decoration on the `Decor` tilemap is a complete sprite or built from its parts so
+  nothing looks cut off: tall lollipops = stick + lolly head, candy canes = striped shaft + hook,
+  tall candles = candle body + flame, big cakes = the three cake tiles side by side with candles on
+  top; plus single-tile items (mug, bottles, glasses, burgers, meringues, cheese, ...).
+- **End area:** after the cracker staircase there is a cracker platform with the last Cheese and
+  three coins, the patroller walks underneath it, and the flag pole stands on the ground at cell
+  x = 210. Nothing floats in the air there.
+- **Score HUD:** the `Canvas` in World2 is the same one World1 uses – `ScoreText` ("Score: n")
+  anchored in the top-left corner and updated by `GameManager.AddScore` when something is collected.
 
 ### Enemies (3 types)
 
