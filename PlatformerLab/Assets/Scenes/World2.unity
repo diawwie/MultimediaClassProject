@@ -1342,7 +1342,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 0.92, b: 0.86, a: 1}
+  m_BackGroundColor: {r: 0.875, g: 0.741, b: 0.777, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1972,14 +1972,14 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1759278177
   m_SortingLayer: 1
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1323643868629444917, guid: 5cad739efee77684e9affda2b9532b14, type: 3}
-  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
+  m_Color: {r: 1, g: 0.76, b: 0.8, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 116, y: 1.3333334}
+  m_Size: {x: 116, y: 10}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -11364,7 +11364,7 @@ SpriteRenderer:
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -25708893, guid: 5cad739efee77684e9affda2b9532b14, type: 3}
-  m_Color: {r: 1, g: 0.84, b: 0.84, a: 1}
+  m_Color: {r: 1, g: 0.88, b: 0.9, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -15745,7 +15745,7 @@ SpriteRenderer:
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1503932184, guid: 5cad739efee77684e9affda2b9532b14, type: 3}
-  m_Color: {r: 1, g: 0.82, b: 0.8, a: 1}
+  m_Color: {r: 1, g: 0.72, b: 0.74, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
