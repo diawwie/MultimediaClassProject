@@ -1,0 +1,84 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class DonutController : MonoBehaviour
+{
+    [Header("Movement")]
+    [SerializeField] private float rollSpeed = 3.5f;
+
+    [Header("Sensors")]
+    [SerializeField] private Vector2 edgeCheckOffset = new Vector2(0.5f, 0f);
+    [SerializeField] private float edgeCheckDistance = 0.8f;
+    [SerializeField] private Vector2 wallCheckOffset = new Vector2(0.45f, 0f);
+    [SerializeField] private float wallCheckDistance = 0.2f;
+    [SerializeField] private LayerMask groundLayer;
+
+    [Header("Stomp")]
+    [SerializeField] private int stompPoints = 150;
+    [SerializeField] private float stompBounce = 10f;
+    [SerializeField] private AudioClip stompClip;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
+    private int direction = 1;
+
+    private Vector2 EdgeOrigin => (Vector2)transform.position
+        + new Vector2(edgeCheckOffset.x * direction, edgeCheckOffset.y);
+    private Vector2 WallOrigin => (Vector2)transform.position
+        + new Vector2(wallCheckOffset.x * direction, wallCheckOffset.y);
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    void FixedUpdate()
+    {
+        bool groundAhead = Physics2D.Raycast(
+            EdgeOrigin, Vector2.down, edgeCheckDistance, groundLayer).collider != null;
+        bool wallAhead = Physics2D.Raycast(
+            WallOrigin, Vector2.right * direction, wallCheckDistance, groundLayer).collider != null;
+
+        if (!groundAhead || wallAhead)
+        {
+            Flip();
+        }
+
+        rb.linearVelocity = new Vector2(direction * rollSpeed, rb.linearVelocity.y);
+    }
+
+    private void Flip()
+    {
+        direction *= -1;
+        spriteRenderer.flipX = direction < 0;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!collision.collider.CompareTag("Player")) return;
+
+        // The player's feet are above our middle: they landed on top of us.
+        if (collision.transform.position.y > transform.position.y + 0.15f)
+        {
+            Rigidbody2D playerBody = collision.rigidbody;
+            playerBody.linearVelocity = new Vector2(playerBody.linearVelocity.x, stompBounce);
+            GameManager.Instance.AddScore(stompPoints);
+            AudioManager.Instance.PlaySfx(stompClip);
+            Destroy(gameObject);
+        }
+        else
+        {
+            GameManager.Instance.PlayerDied();
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawLine(EdgeOrigin, EdgeOrigin + Vector2.down * edgeCheckDistance);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawLine(WallOrigin, WallOrigin + Vector2.right * direction * wallCheckDistance);
+    }
+}
