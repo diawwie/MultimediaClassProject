@@ -1,4 +1,4 @@
-# PlatformerLab – World1 & World2
+# PlatformerLab ~ World1 & World2
 
 Unity 6 (6000.6.0f1) 2D platformer course project.
 
@@ -21,7 +21,7 @@ Open the `PlatformerLab` folder as a Unity project. The build scene list is:
   Walk on to the **door** right after the pole: it has a trigger with `Door.cs` and loads **World2**.
   Falling into a pit still ends the game with "Game over".
 - **World2:** the second, food-themed level (220 tiles wide). Collect coins, burgers and cheese,
-  deal with the three enemy types and touch the **pole** at the end to finish the level – the
+  deal with the three enemy types and touch the **pole** at the end to finish the level; the
   end panel shows **"Level complete!"**.
 
 ## World1 changes
@@ -84,6 +84,15 @@ The Decor tilemap ends with the flag pole (cell x = 210). Its trigger has `Goal.
 `completesLevel = true`, so touching it calls `GameManager.LevelComplete()` which shows
 **"Level complete!"** and plays the win jingle.
 
+  ## Extra touch: Lives system
+
+Added a 3-heart lives system (not part of the seminar requirements, but I thought it would add a personal touch :3) via `HeartsHUD.cs` and `GameManager.TakeDamage()` (with a `0.8s` damage cooldown):
+
+- **Enemies & hazards:** hitting a `Patroller`, `Donut`, or `Hazard` (spikes) removes 1 heart instead of causing an instant game over.
+- **Game over:** reaching 0 hearts triggers the end panel (`Game over`).
+- **Pits:** falling below `fallLimit` still triggers an instant game over.
+
+
 ## Kenney packs used
 
 All art and audio come from [kenney.nl](https://kenney.nl) (CC0):
@@ -96,6 +105,7 @@ All art and audio come from [kenney.nl](https://kenney.nl) (CC0):
 - **Music Jingles** – `jingles_NES11.ogg` / `jingles_NES12.ogg` (lose / win jingles, World1) and
   `jingles_PIZZI07.ogg` (looping background music in World2).
   https://kenney.nl/assets/music-jingles
+
 - **Impact Sounds** – `impactPunch_medium_000.ogg` (stomp), `impactSoft_medium_000.ogg` (landing).
   https://kenney.nl/assets/impact-sounds
 - **Interface Sounds** – `confirmation_001.ogg` (pickup / pole), `pluck_001.ogg` (jump).
