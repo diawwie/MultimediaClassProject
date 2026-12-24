@@ -6,7 +6,8 @@ public class Hazard : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameManager.Instance.PlayerDied();
+            //GameManager.Instance.PlayerDied();
+            GameManager.Instance.TakeDamage();
         }
     }
 }

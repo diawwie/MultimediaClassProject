@@ -69,7 +69,8 @@ public class PatrolController : MonoBehaviour
         }
         else
         {
-            GameManager.Instance.PlayerDied();
+            //GameManager.Instance.PlayerDied();
+            GameManager.Instance.TakeDamage();
         }
     }
 

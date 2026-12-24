@@ -18,6 +18,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioClip loseClip;
     [SerializeField] private AudioClip winClip;
 
+    // lives system:
+    [Header("Health")]
+    [SerializeField] private int maxLives = 3;
+    [SerializeField] private float damageCooldown = 0.8f;
+    [SerializeField] private HeartsHUD heartsHUD;
+
+    private int lives;
+    private float lastDamageTime = -999f;
+
+
     private int score;
     private bool gameOver;
 
@@ -34,7 +44,11 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        // lives system:
+        lives = maxLives;
+        heartsHUD?.SetLives(lives);
         ShowScore();
+
     }
 
     void Update()
@@ -80,4 +94,21 @@ public class GameManager : MonoBehaviour
     {
         scoreText.text = $"Score: {score}";
     }
+
+    // lives system:
+    public void TakeDamage(int amount = 1)
+    {
+        if (gameOver) return;
+        if (Time.time - lastDamageTime < damageCooldown) return;
+
+        lastDamageTime = Time.time;
+        lives = Mathf.Max(0, lives - amount);
+        heartsHUD?.SetLives(lives);
+
+        if (lives <= 0)
+        {
+            PlayerDied();
+        }
+    }
+
 }
